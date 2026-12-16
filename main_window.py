@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
     QMessageBox,
 )
 
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -46,9 +47,9 @@ class MainWindow(QMainWindow):
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
 
-        # Подключение сигнала кнопки
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
+        self.delete_button.clicked.connect(self.delete_task)
 
     def add_task(self):
         text = self.task_input.text().strip()
@@ -57,3 +58,10 @@ class MainWindow(QMainWindow):
             return
         self.task_list.addItem(text)
         self.task_input.clear()
+
+    def delete_task(self):
+        current_row = self.task_list.currentRow()
+        if current_row < 0:
+            QMessageBox.warning(self, "Удаление", "Выберите задачу для удаления")
+            return
+        self.task_list.takeItem(current_row)
