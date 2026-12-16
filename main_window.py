@@ -2,12 +2,12 @@ from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
     QVBoxLayout,
+    QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
     QListWidget,
 )
-
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -19,22 +19,31 @@ class MainWindow(QMainWindow):
         self.title_label = QLabel("Новая задача")
         self.task_input = QLineEdit()
         self.task_input.setPlaceholderText("Название задачи")
-
         self.add_button = QPushButton("Добавить")
+
         self.task_list = QListWidget()
+
         self.delete_button = QPushButton("Удалить")
         self.clear_button = QPushButton("Очистить всё")
         self.count_label = QLabel("Всего задач: 0")
 
-        # Временное размещение элементов в окне для отображения
-        central_widget = QWidget()
-        layout = QVBoxLayout(central_widget)
-        layout.addWidget(self.title_label)
-        layout.addWidget(self.task_input)
-        layout.addWidget(self.add_button)
-        layout.addWidget(self.task_list)
-        layout.addWidget(self.delete_button)
-        layout.addWidget(self.clear_button)
-        layout.addWidget(self.count_label)
+        # Вложенные горизонтальные компоновки
+        input_layout = QHBoxLayout()
+        input_layout.addWidget(self.task_input)
+        input_layout.addWidget(self.add_button)
 
+        buttons_layout = QHBoxLayout()
+        buttons_layout.addWidget(self.delete_button)
+        buttons_layout.addWidget(self.clear_button)
+
+        # Основная вертикальная компоновка
+        main_layout = QVBoxLayout()
+        main_layout.addWidget(self.title_label)
+        main_layout.addLayout(input_layout)
+        main_layout.addWidget(self.task_list)
+        main_layout.addLayout(buttons_layout)
+        main_layout.addWidget(self.count_label)
+
+        central_widget = QWidget()
+        central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
