@@ -15,7 +15,6 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
-        # Создание элементов интерфейса
         self.title_label = QLabel("Новая задача")
         self.task_input = QLineEdit()
         self.task_input.setPlaceholderText("Название задачи")
@@ -27,7 +26,6 @@ class MainWindow(QMainWindow):
         self.clear_button = QPushButton("Очистить всё")
         self.count_label = QLabel("Всего задач: 0")
 
-        # Вложенные горизонтальные компоновки
         input_layout = QHBoxLayout()
         input_layout.addWidget(self.task_input)
         input_layout.addWidget(self.add_button)
@@ -36,7 +34,6 @@ class MainWindow(QMainWindow):
         buttons_layout.addWidget(self.delete_button)
         buttons_layout.addWidget(self.clear_button)
 
-        # Основная вертикальная компоновка
         main_layout = QVBoxLayout()
         main_layout.addWidget(self.title_label)
         main_layout.addLayout(input_layout)
@@ -47,3 +44,13 @@ class MainWindow(QMainWindow):
         central_widget = QWidget()
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
+
+        # Подключение сигнала кнопки
+        self.add_button.clicked.connect(self.add_task)
+
+    def add_task(self):
+        text = self.task_input.text().strip()
+        if not text:
+            return
+        self.task_list.addItem(text)
+        self.task_input.clear()
