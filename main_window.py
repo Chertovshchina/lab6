@@ -16,7 +16,10 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
+        self.init_ui()
+        self.connect_signals()
 
+    def init_ui(self):
         self.title_label = QLabel("Новая задача")
         self.task_input = QLineEdit()
         self.task_input.setPlaceholderText("Название задачи")
@@ -47,6 +50,7 @@ class MainWindow(QMainWindow):
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
 
+    def connect_signals(self):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
