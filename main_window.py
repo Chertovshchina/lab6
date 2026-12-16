@@ -26,7 +26,7 @@ class MainWindow(QMainWindow):
 
         self.delete_button = QPushButton("Удалить")
         self.clear_button = QPushButton("Очистить всё")
-        self.count_label = QLabel("Всего задач: 0")
+        self.count_label = QLabel("Количество задач: 0")
 
         input_layout = QHBoxLayout()
         input_layout.addWidget(self.task_input)
@@ -59,6 +59,7 @@ class MainWindow(QMainWindow):
             return
         self.task_list.addItem(text)
         self.task_input.clear()
+        self.update_counter()
 
     def delete_task(self):
         current_row = self.task_list.currentRow()
@@ -74,6 +75,7 @@ class MainWindow(QMainWindow):
         )
         if reply == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(current_row)
+            self.update_counter()
 
     def clear_tasks(self):
         if self.task_list.count() == 0:
@@ -87,3 +89,8 @@ class MainWindow(QMainWindow):
         )
         if reply == QMessageBox.StandardButton.Yes:
             self.task_list.clear()
+            self.update_counter()
+
+    def update_counter(self):
+        count = self.task_list.count()
+        self.count_label.setText(f"Количество задач: {count}")
