@@ -64,4 +64,12 @@ class MainWindow(QMainWindow):
         if current_row < 0:
             QMessageBox.warning(self, "Удаление", "Выберите задачу для удаления")
             return
-        self.task_list.takeItem(current_row)
+
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение",
+            "Вы уверены, что хотите удалить выбранную задачу?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        if reply == QMessageBox.StandardButton.Yes:
+            self.task_list.takeItem(current_row)
